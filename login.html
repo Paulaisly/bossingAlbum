@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | OurAlbum</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+
+  <div class="back-home">
+    <a href="index.html"><i class='bx bx-left-arrow-alt'></i> Back to Home</a>
+  </div>
+
+  <div class="wrapper">
+    <form id="loginForm">
+      <h1>Welcome back</h1>
+      <p class="login-intro">Sign in to revisit the little moments that mean everything.</p>
+      
+      <div class="input-box">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Your username" autocomplete="username" required>
+        <i class='bx bxs-user' aria-hidden="true"></i>
+      </div>
+      
+      <div class="input-box">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Your password" autocomplete="current-password" required>
+        <i class='bx bxs-lock-alt' aria-hidden="true"></i>
+      </div>
+      
+      <div class="forgot-only">
+        <a href="#" id="forgotBtn">Forgot Password?</a>
+      </div>
+      
+      <button type="submit" class="btn">Login</button>
+    </form>
+  </div>
+
+  <script>
+    const loginForm = document.getElementById('loginForm');
+    const forgotBtn = document.getElementById('forgotBtn');
+
+    // Validation Logic
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault(); 
+      const user = document.getElementById('username').value;
+      const pass = document.getElementById('password').value;
+
+      if (user === "rachelle" && pass === "12182024") {
+        alert("✨ Login Successful! Welcome back, Rachelle.");
+        window.location.href = "dashboard.html"; 
+      } else {
+        alert("❌ Oops! Maling username o password.");
+      }
+    });
+
+    // Forgot Password Reminder
+    forgotBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      alert("💡 Account Info:\n\nUsername: rachelle\nPassword: 12182024");
+    });
+  </script>
+
+</body>
+</html>
